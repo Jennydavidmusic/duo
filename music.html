@@ -447,6 +447,39 @@
       }
     }
 
+    .music-booking-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      max-width: 600px;
+      margin: 30px auto 0;
+      padding: 0 0 12px;
+      box-sizing: border-box;
+    }
+    .music-booking-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      flex: 1 1 0;
+      padding: 12px 18px;
+      border: 1px solid #ffd700;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      box-sizing: border-box;
+    }
+    .music-booking-primary { color: #111; background: #ffd700; }
+    .music-booking-secondary { color: #ffd700; background: transparent; }
+    .music-booking-primary:hover { color: #111; background: #e5c000; }
+    .music-booking-secondary:hover { color: #ffd700; background: #26220f; }
+    .music-booking-actions a:focus-visible { outline: 2px solid #ffd700; outline-offset: 3px; }
+    @media (max-width: 600px) {
+      .music-booking-actions { flex-direction: column; gap: 10px; margin-top: 24px; }
+      .music-booking-actions a { width: 100%; flex: 0 0 auto; }
+    }
 </style>
 <script type="application/ld+json">
 {
@@ -597,6 +630,10 @@
       <source src="audio/Memories-Maroon%205.mp3" type="audio/mp3"/>
       Your browser does not support the audio element.
     </audio>
+  </div>
+  <div class="music-booking-actions" aria-label="Booking and contact">
+    <a class="music-booking-primary" href="bookings.html">Check availability</a>
+    <a class="music-booking-secondary" href="contact.html">Contact us</a>
   </div>
 </div>
 
