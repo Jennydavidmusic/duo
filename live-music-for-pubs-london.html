@@ -82,6 +82,8 @@
   .pub-page .hamburger-icon { color:#d4af37; background:transparent; border:0; padding:0; line-height:1.1; }
   .pub-page .hero-nav a:focus-visible,.pub-page .hamburger-nav a:focus-visible,.pub-page a:focus-visible,.pub-page button:focus-visible,.pub-page summary:focus-visible { outline:2px solid #ffd700; outline-offset:3px; }
   .pub-page footer { padding:24px 20px 65px; }
+  .pub-page .back-to-top { border:0; padding:0; font-family:inherit; cursor:pointer; touch-action:manipulation; }
+  @media (hover:none) { .pub-page .back-to-top:hover { opacity:1; } }
   @media(max-width:1050px) {
     .pub-page nav.hero-nav { display:none !important; }
     .pub-page .hamburger-menu { display:block !important; position:fixed; z-index:1001; top:20px; left:20px; background:#000; padding:10px 12px; border-radius:5px; }
@@ -189,7 +191,7 @@
   </section>
 </main>
 <footer>© 2026 Jenny &amp; David • All rights reserved</footer>
-<a href="#top" class="back-to-top" aria-label="Back to top">↑</a>
+<button type="button" class="back-to-top" aria-label="Back to top">↑</button>
 <a href="https://wa.me/447563711966" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
 <script>
   const menuButton = document.querySelector('.hamburger-icon');
@@ -198,7 +200,11 @@
   menuButton.addEventListener('click', (event)=>{event.stopPropagation();setMenu(!mobileMenu.classList.contains('show'));});
   document.addEventListener('click', (event)=>{if(!mobileMenu.contains(event.target)&&!menuButton.contains(event.target))setMenu(false);});
   document.addEventListener('keydown', (event)=>{if(event.key==='Escape'&&mobileMenu.classList.contains('show')){setMenu(false);menuButton.focus();}});
-  window.addEventListener('scroll',()=>{if(mobileMenu.classList.contains('show'))setMenu(false);document.querySelector('.back-to-top').style.display=window.scrollY>300?'block':'none';},{passive:true});
+  const backToTop = document.querySelector('.back-to-top');
+  backToTop.addEventListener('click',()=>window.scrollTo(0,0));
+  function updateBackToTop() { backToTop.style.display=window.scrollY>300?'block':'none'; }
+  window.addEventListener('scroll',()=>{if(mobileMenu.classList.contains('show'))setMenu(false);updateBackToTop();},{passive:true});
+  updateBackToTop();
   const liveVideos=Array.from(document.querySelectorAll('.pub-wrap video'));
   liveVideos.forEach(video=>video.addEventListener('play',()=>liveVideos.forEach(other=>{if(other!==video)other.pause();})));
 </script>
