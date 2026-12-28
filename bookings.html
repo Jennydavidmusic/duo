@@ -242,7 +242,8 @@
       <p id="bookingWeddingBenefit" hidden style="color: gold;"><i class="fas fa-check" aria-hidden="true"></i> Your first dance song learned and performed live, included with the wedding package.</p>
       <fieldset class="booking-extras">
         <legend>Personalise your event</legend>
-        <label class="booking-extra booking-extra-check"><input type="checkbox" id="bookingDJ"><span>DJ service <small>From £150</small></span></label>
+        <p style="margin: 8px 0;"><i class="fas fa-check" aria-hidden="true" style="color: gold;"></i> Background music between live sets — included.</p>
+        <label class="booking-extra booking-extra-check"><input type="checkbox" id="bookingAfterShow"><span>After-show music <small>Available on request; not included in the estimate</small></span></label>
         <label class="booking-extra"><span>Additional live music <small>£150 per hour</small></span><select id="bookingHours"><option value="0">None</option><option value="1">+1 hour</option><option value="2">+2 hours</option></select></label>
         <label class="booking-extra"><span><span id="bookingSongLabel">New song requests</span><small>£30 per song</small></span><select id="bookingSongs"><option value="0">None</option><option value="1">1 song</option><option value="2">2 songs</option><option value="3">3 songs</option><option value="4">4 songs</option></select></label>
       </fieldset>
@@ -339,7 +340,7 @@
   const bookingOptions = document.querySelector('.booking-options');
   const bookingSummary = document.getElementById('bookingSelectionSummary');
   const bookingSummaryText = document.getElementById('bookingSelectionText');
-  const bookingDJ = document.getElementById('bookingDJ');
+  const bookingAfterShow = document.getElementById('bookingAfterShow');
   const bookingHours = document.getElementById('bookingHours');
   const bookingSongs = document.getElementById('bookingSongs');
   let bookingType = '';
@@ -352,12 +353,12 @@
     const isWedding = selected.value === 'Wedding';
     document.getElementById('bookingWeddingBenefit').hidden = !isWedding;
     document.getElementById('bookingSongLabel').textContent = isWedding ? 'Additional new song requests' : 'New song requests';
-    const total = Number(selected.dataset.price) + (bookingDJ.checked ? 150 : 0) + hours * 150 + songs * 30;
+    const total = Number(selected.dataset.price) + hours * 150 + songs * 30;
     document.getElementById('bookingEstimate').textContent = 'From £' + total.toLocaleString('en-GB');
     if (bookingType === 'private') {
-      bookingDetails = selected.value + '\n2 × 60-minute live sets, PA & lighting';
+      bookingDetails = selected.value + '\n2 × 60-minute live sets, PA & lighting\nBackground music between live sets included';
       if (isWedding) bookingDetails += '\nFirst dance song included (learned and performed live)';
-      if (bookingDJ.checked) bookingDetails += '\nDJ service';
+      if (bookingAfterShow.checked) bookingDetails += '\nAfter-show music requested — separate quote required (not included in estimate)';
       if (hours) bookingDetails += '\nAdditional live music: ' + hours + ' hour(s)';
       if (songs) bookingDetails += '\n' + (isWedding ? 'Additional new song requests: ' : 'New song requests: ') + songs;
       bookingDetails += '\nEstimated starting price: £' + total.toLocaleString('en-GB') + ' (subject to final quote)';
@@ -467,7 +468,7 @@
       form.reset();
       document.querySelectorAll('.calendar-day.selected').forEach(el => el.classList.remove('selected'));
       bookingOptions.querySelector('input[name="booking-package"][value="Private or corporate event"]').checked = true;
-      bookingDJ.checked = false;
+      bookingAfterShow.checked = false;
       bookingHours.value = '0';
       bookingSongs.value = '0';
       setBookingType('');
