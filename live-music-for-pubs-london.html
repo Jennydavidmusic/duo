@@ -54,7 +54,7 @@
   .pub-wrap h2 { color:#ffd700; font-size:clamp(1.4rem,2.5vw,1.9rem); margin:0 0 16px; }
   .pub-wrap h3 { color:#fff; font-size:1.05rem; margin:0 0 8px; }
   .pub-wrap p { line-height:1.65; color:#dfdfdf; margin:0 0 16px; font-size:1.03rem; }
-  .pub-hero { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; margin-bottom:42px; }
+  .pub-hero { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start; margin-bottom:42px; }
   .pub-eyebrow { display:block; color:#d4af37; font-size:.9rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin-bottom:12px; }
   .pub-cta { display:inline-flex; align-items:center; justify-content:center; min-height:48px; border-radius:8px; padding:12px 22px; background:#ffd700; color:#111; font-weight:750; text-decoration:none; text-align:center; border:1px solid #ffd700; }
   .pub-cta:hover,.pub-cta:focus-visible { background:#e5c000; color:#111; }
@@ -62,6 +62,8 @@
   .pub-secondary:hover,.pub-secondary:focus-visible { background:#26220f; }
   .pub-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
   .pub-proof { color:#d4af37; font-weight:650; margin-top:18px; font-size:.95rem; line-height:1.6; }
+  .pub-video-gallery { display:grid; min-width:0; gap:13px; }
+  .pub-wrap .pub-video-link { margin:0; text-align:center; font-size:.95rem; }
   .pub-main-video,.pub-shorts figure { margin:0; min-width:0; }
   .pub-main-video video { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#0b0b0b; border:1px solid #b99b32; border-radius:12px; }
   .pub-main-video figcaption,.pub-shorts figcaption { color:#ccc; font-size:.9rem; text-align:center; padding-top:10px; }
@@ -70,8 +72,8 @@
   .pub-card { background:#191919; border:1px solid #74632a; border-radius:9px; padding:19px; min-width:0; }
   .pub-card i { color:#ffd700; font-size:1.25rem; margin-bottom:11px; }
   .pub-card p { margin:0; font-size:.97rem; }
-  .pub-shorts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:760px; margin:0 auto 16px; }
-  .pub-shorts video { display:block; width:100%; aspect-ratio:4/5; max-height:340px; object-fit:contain; background:#111; border:1px solid #74632a; border-radius:9px; }
+  .pub-shorts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:0; }
+  .pub-shorts video { display:block; width:100%; aspect-ratio:4/5; max-height:220px; object-fit:contain; background:#111; border:1px solid #74632a; border-radius:9px; }
   .pub-faq details { padding:15px 0; border-bottom:1px solid #3d3522; }
   .pub-faq summary { color:#fff; cursor:pointer; font-weight:650; line-height:1.5; }
   .pub-faq details p { margin:10px 0 0; }
@@ -139,6 +141,7 @@
       </div>
       <div class="pub-proof">Over 1,000 live performances · Professional PA · Flexible set lengths</div>
     </div>
+    <div class="pub-video-gallery" role="group" aria-label="Live performance videos">
     <figure class="pub-main-video">
       <video controls playsinline preload="none" poster="images/video-thumbnail-4s.jpg" aria-label="Jenny and David live performance in London">
         <source src="videos/live1.mp4" type="video/mp4">
@@ -146,6 +149,12 @@
       </video>
       <figcaption>Jenny &amp; David performing live in London</figcaption>
     </figure>
+    <div class="pub-shorts">
+      <figure><video controls playsinline preload="none" poster="images/coldplay-poster.jpg" aria-label="Jenny and David live music clip"><source src="videos/coldplay.mp4" type="video/mp4">Your browser does not support the video tag.</video><figcaption>Live performance clip</figcaption></figure>
+      <figure><video controls playsinline preload="none" poster="images/cranberries-poster.jpg" aria-label="Jenny and David live guitar and vocals clip"><source src="videos/the%20cranberries.MP4" type="video/mp4">Your browser does not support the video tag.</video><figcaption>Another live moment</figcaption></figure>
+    </div>
+    <p class="pub-video-link"><a href="music.html" style="text-decoration:underline;">Watch more live videos</a></p>
+    </div>
   </section>
   <section class="pub-block" aria-labelledby="pub-why">
     <h2 id="pub-why">Live music that works for your venue</h2>
@@ -158,11 +167,6 @@
   <section class="pub-block" aria-labelledby="pub-repertoire">
     <h2 id="pub-repertoire">From acoustic classics to dancefloor favourites</h2>
     <p>Our repertoire spans decades of pop, soul and rock, mixing familiar classics with modern hits. We can start with a laid-back set and build the energy as the evening progresses, creating the right atmosphere for your customers.</p>
-    <div class="pub-shorts">
-      <figure><video controls playsinline preload="none" poster="images/coldplay-poster.jpg" aria-label="Jenny and David live music clip"><source src="videos/coldplay.mp4" type="video/mp4">Your browser does not support the video tag.</video><figcaption>Live performance clip</figcaption></figure>
-      <figure><video controls playsinline preload="none" poster="images/cranberries-poster.jpg" aria-label="Jenny and David live guitar and vocals clip"><source src="videos/the%20cranberries.MP4" type="video/mp4">Your browser does not support the video tag.</video><figcaption>Another live moment</figcaption></figure>
-    </div>
-    <p><a href="music.html" style="text-decoration:underline;">Watch more live videos</a></p>
   </section>
   <section class="pub-block" aria-labelledby="pub-experience">
     <h2 id="pub-experience">Experienced London pub musicians</h2>
