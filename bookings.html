@@ -349,6 +349,7 @@
     <div class="booking-panel" id="bookingVenuePanel" hidden>
       <p>With over 1,000 live performances, Jenny &amp; David bring the energy of a full band to venues across London. Flexible sets, an extensive repertoire and professional sound equipment.</p>
       <p><strong style="color: gold;">Competitive rates for venues and regular bookings.</strong> Contact us for a personalised quote.</p>
+      <a href="live-music-for-pubs-london.html" style="display:inline-block;color:gold;text-decoration:underline;margin:0 0 12px;">Learn more about live music for pubs &amp; restaurants</a>
       <a class="booking-next" href="#bookingCalendarHeading">Check availability</a>
     </div>
   </div>
@@ -471,6 +472,7 @@
   bookingOptions.addEventListener('change', updateBookingDetails);
   estimatedGuestCount.addEventListener('input', updateBookingDetails);
   updateBookingDetails();
+  if (new URLSearchParams(window.location.search).get('type') === 'venue') setBookingType('venue');
 
   // Booking calendar
   let bookedDates = [];
