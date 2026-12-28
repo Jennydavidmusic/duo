@@ -165,6 +165,9 @@
     .booking-extra small { display: block; margin-top: 3px; color: #ccc; }
     .booking-extra select, .booking-guests input { background: #292929; color: white; border: 1px solid #666; border-radius: 5px; min-height: 44px; padding: 8px; font: inherit; max-width: 100%; }
     .booking-extra-check { justify-content: flex-start; }
+    .booking-first-dance { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; min-height: 44px; color: gold; cursor: pointer; }
+    .booking-first-dance > span { flex: 1; min-width: 0; }
+    .booking-first-dance small { display: block; margin-top: 4px; color: #ccc; }
     .booking-guests input { width: 128px; margin: 0; color-scheme: dark; }
     .booking-estimate { border-top: 1px solid #494333; margin: 10px 0 0; padding: 12px 0 0; }
     .booking-estimate output { display: block; color: gold; font-size: 1.65rem; font-weight: bold; margin: 3px 0 6px; }
@@ -324,13 +327,13 @@
         <label class="booking-package"><input type="radio" name="booking-package" value="Private or corporate event" data-price="600" checked><span><strong>Private &amp; Corporate Events</strong><span>From £600</span></span></label>
         <label class="booking-package"><input type="radio" name="booking-package" value="Wedding" data-price="750"><span><strong>Wedding</strong><span>From £750</span></span></label>
       </div>
-      <p id="bookingWeddingBenefit" hidden style="color: gold;"><i class="fas fa-check" aria-hidden="true"></i> Your first dance song learned and performed live, included with the wedding package.</p>
+      <label id="bookingWeddingBenefit" class="booking-first-dance" hidden><input type="checkbox" id="bookingFirstDance" disabled><span>Learn our first dance song — included<small>Counts towards the 4-song limit.</small></span></label>
       <label class="booking-extra booking-guests"><span>Estimated number of guests <small>Optional</small></span><input id="estimatedGuestCount" name="estimated-guest-count" form="bookingForm" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 100" disabled></label>
       <fieldset class="booking-extras">
         <legend>Personalise your event</legend>
         <p style="margin: 8px 0;"><i class="fas fa-check" aria-hidden="true" style="color: gold;"></i> Between-set playlist — included.</p>
         <label class="booking-extra"><span>Additional live music <small>£150 per hour</small></span><select id="bookingHours"><option value="0">None</option><option value="1">+1 hour</option><option value="2">+2 hours</option></select></label>
-        <label class="booking-extra"><span><span id="bookingSongLabel">New song requests</span><small>£25 per song · Max. 4 songs</small></span><select id="bookingSongs"><option value="0">None</option><option value="1">1 song</option><option value="2">2 songs</option><option value="3">3 songs</option><option value="4">4 songs</option></select></label>
+        <label class="booking-extra"><span><span id="bookingSongLabel">New song requests</span><small id="bookingSongLimit">£25 per song · Max. 4 songs</small></span><select id="bookingSongs"><option value="0">None</option><option value="1">1 song</option><option value="2">2 songs</option><option value="3">3 songs</option><option value="4">4 songs</option></select></label>
         <label class="booking-extra"><span>Party Playlist Extension <small>£100 per hour</small></span><select id="bookingPlaylistHours"><option value="0">None</option><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option></select></label>
         <p>Keep the party going with a DJ-style playlist and smooth transitions.</p>
       </fieldset>
@@ -430,25 +433,35 @@
   const estimatedGuestCount = document.getElementById('estimatedGuestCount');
   const bookingHours = document.getElementById('bookingHours');
   const bookingSongs = document.getElementById('bookingSongs');
+  const bookingFirstDance = document.getElementById('bookingFirstDance');
+  const bookingSongLimit = document.getElementById('bookingSongLimit');
+  const fourthSongOption = bookingSongs.querySelector('option[value="4"]');
   let bookingType = '';
   let bookingDetails = '';
 
   function updateBookingDetails() {
     const selected = bookingOptions.querySelector('input[name="booking-package"]:checked');
     const hours = Number(bookingHours.value);
-    const songs = Number(bookingSongs.value);
     const playlistHours = Number(bookingPlaylistHours.value);
     const isWedding = selected.value === 'Wedding';
+    const firstDance = isWedding && bookingFirstDance.checked;
+    const maxExtraSongs = firstDance ? 3 : 4;
     document.getElementById('bookingWeddingBenefit').hidden = !isWedding;
-    document.getElementById('bookingSongLabel').textContent = isWedding ? 'Additional new song requests' : 'New song requests';
+    bookingFirstDance.disabled = !isWedding || bookingType !== 'private';
+    if (Number(bookingSongs.value) > maxExtraSongs) bookingSongs.value = String(maxExtraSongs);
+    fourthSongOption.disabled = firstDance;
+    fourthSongOption.hidden = firstDance;
+    bookingSongLimit.textContent = '£25 per song · Max. ' + maxExtraSongs + (firstDance ? ' extra songs' : ' songs');
+    document.getElementById('bookingSongLabel').textContent = firstDance ? 'Additional new song requests' : 'New song requests';
+    const songs = Number(bookingSongs.value);
     const total = Number(selected.dataset.price) + hours * 150 + songs * 25 + playlistHours * 100;
     document.getElementById('bookingEstimate').textContent = 'From £' + total.toLocaleString('en-GB');
     if (bookingType === 'private') {
       bookingDetails = selected.value + '\n2 × 60-minute live sets, PA & lighting\nBackground music between live sets included';
-      if (isWedding) bookingDetails += '\nFirst dance song included (learned and performed live)';
+      if (firstDance) bookingDetails += '\nFirst dance song to learn and perform live: included (counts as 1 of 4 new songs)';
       if (estimatedGuestCount.value && estimatedGuestCount.validity.valid) bookingDetails += '\nEstimated number of guests: ' + estimatedGuestCount.value;
       if (hours) bookingDetails += '\nAdditional live music: ' + hours + ' hour(s)';
-      if (songs) bookingDetails += '\n' + (isWedding ? 'Additional new song requests: ' : 'New song requests: ') + songs;
+      if (songs) bookingDetails += '\n' + (firstDance ? 'Additional new song requests: ' : 'New song requests: ') + songs;
       if (playlistHours) bookingDetails += '\nParty Playlist Extension: ' + playlistHours + ' hour(s) (DJ-style playlist)';
       bookingDetails += '\nEstimated starting price: £' + total.toLocaleString('en-GB') + ' (subject to final quote)';
     } else if (bookingType === 'venue') {
@@ -562,6 +575,7 @@
       bookingOptions.querySelector('input[name="booking-package"][value="Private or corporate event"]').checked = true;
       bookingPlaylistHours.value = '0';
       bookingHours.value = '0';
+      bookingFirstDance.checked = false;
       bookingSongs.value = '0';
       setBookingType('');
     }).catch(() => {
