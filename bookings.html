@@ -127,6 +127,66 @@
         width: 90%;
       }
     }
+
+    /* Booking options: scoped to avoid changing the calendar or navigation. */
+    .booking-options {
+      max-width: 700px; margin: 26px auto 30px; padding: 0 12px;
+      box-sizing: border-box; text-align: left; color: #f5f5f5;
+    }
+    .booking-options *, .booking-options *::before, .booking-options *::after { box-sizing: border-box; }
+    .booking-choice { border: 1px solid #b99b32; border-radius: 9px; background: #191919; margin-bottom: 10px; overflow: hidden; }
+    .booking-choice-button {
+      width: 100%; display: flex; align-items: center; gap: 12px; padding: 16px;
+      background: transparent; color: inherit; text-align: left; border: 0; border-radius: 0;
+      font: inherit; cursor: pointer;
+    }
+    .booking-choice-button:hover, .booking-choice-button[aria-expanded="true"] { background: #282410; }
+    .booking-choice-button:focus-visible, .booking-options :is(input, select, button):focus-visible { outline: 2px solid gold; outline-offset: -3px; }
+    .booking-choice-icon { color: gold; font-size: 1.3rem; width: 25px; text-align: center; flex: 0 0 25px; }
+    .booking-choice-copy { flex: 1; min-width: 0; }
+    .booking-choice-copy strong { display: block; line-height: 1.35; color: gold; font-size: 1.05rem; }
+    .booking-choice-copy small { display: block; color: #ddd; margin-top: 4px; line-height: 1.4; }
+    .booking-chevron { color: gold; transition: transform .2s; }
+    .booking-choice-button[aria-expanded="true"] .booking-chevron { transform: rotate(180deg); }
+    .booking-panel { padding: 16px; border-top: 1px solid #494333; }
+    .booking-panel[hidden], #bookingSelectionSummary[hidden] { display: none !important; }
+    .booking-panel p { color: #ddd; font-size: .95rem; line-height: 1.5; margin: 0 0 12px; }
+    .booking-packages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+    .booking-package { display: flex; gap: 8px; align-items: flex-start; border: 1px solid #555; border-radius: 7px; padding: 12px 9px; cursor: pointer; }
+    .booking-package:has(input:checked) { border-color: gold; background: #282410; }
+    .booking-options input[type="radio"], .booking-options input[type="checkbox"] { width: 18px; height: 18px; margin: 2px 0 0; flex: 0 0 18px; accent-color: gold; }
+    .booking-package strong, .booking-package span span { display: block; }
+    .booking-package span span { margin-top: 5px; color: gold; font-size: .95rem; }
+    .booking-extras { border: 0; border-top: 1px solid #494333; margin: 18px 0 0; padding: 12px 0 0; min-width: 0; }
+    .booking-extras legend { color: gold; font-weight: bold; padding: 0 6px 0 0; }
+    .booking-extra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; }
+    .booking-extra small { display: block; margin-top: 3px; color: #ccc; }
+    .booking-extra select { background: #292929; color: white; border: 1px solid #666; border-radius: 5px; min-height: 44px; padding: 8px; font: inherit; max-width: 100%; }
+    .booking-extra-check { justify-content: flex-start; }
+    .booking-estimate { border-top: 1px solid #494333; margin: 10px 0 0; padding: 12px 0 0; }
+    .booking-estimate output { display: block; color: gold; font-size: 1.65rem; font-weight: bold; margin: 3px 0 6px; }
+    .booking-options .booking-next { display: inline-block; background: gold; color: #111; text-decoration: none; padding: 12px 18px; border-radius: 5px; font-weight: bold; text-align: center; }
+    .booking-calendar-heading { color: gold; font-size: 1.1rem; margin: 0 auto 20px; padding: 0 12px; }
+    #bookingSelectionSummary { text-align: left; border: 1px solid #746222; border-radius: 6px; padding: 12px; color: #eee; line-height: 1.5; margin: 12px auto; overflow-wrap: anywhere; }
+    #bookingSelectionSummary strong { color: gold; }
+    #bookingSelectionText { white-space: pre-line; }
+    @media (max-width: 560px) {
+      .booking-options { padding: 0; margin-top: 20px; }
+      .booking-choice-button, .booking-panel { padding: 12px; }
+      .booking-packages { grid-template-columns: 1fr; }
+      .booking-package { align-items: center; min-height: 52px; }
+      .booking-package > span { display: flex; flex: 1; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
+      .booking-package span span { margin-top: 0; }
+      .booking-options .booking-next { width: 100%; }
+      .booking-extra { flex-wrap: wrap; }
+      .calendar { box-sizing: border-box; max-width: 100%; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+      .calendar-day { padding: 8px 2px; }
+      .day-names { max-width: 100%; }
+      .calendar-controls { gap: 6px; flex-wrap: wrap; }
+      .calendar-controls button { padding: 10px 8px; }
+      #bookingForm { box-sizing: border-box; width: 100%; }
+      #bookingForm input, #bookingForm textarea { box-sizing: border-box; width: 100%; }
+    }
   </style>
 <meta content="Book Jenny &amp; David for weddings, events, and live music in London. Professional acoustic duo with a unique looping setup." name="description"/></head>
 <body class="bookings-page">
@@ -163,10 +223,52 @@
     Whether it’s a wedding, a birthday or a corporate party, Jenny &amp; David bring the perfect mix of laid-back acoustic vibes and upbeat live music to make your event unforgettable.
     <br><br>
     With powerful vocals, guitar and live looping, we create the <strong style="color: gold;">energy of a full band</strong> — just the two of us, with <strong style="color: gold;">no backing tracks</strong>. From relaxed background music to dancefloor favourites, we tailor our performance to your event.
-    <br><br>
-    <strong style="color: gold;">Choose Your Date & Book Now— Limited Availability.</strong>
   </p>
 </section>
+
+<section class="booking-options" aria-label="Choose your booking type">
+  <div class="booking-choice">
+    <button type="button" class="booking-choice-button" id="bookingPrivateButton" aria-expanded="false" aria-controls="bookingPrivatePanel">
+      <i class="fas fa-glass-cheers booking-choice-icon" aria-hidden="true"></i>
+      <span class="booking-choice-copy"><strong>Weddings, Private &amp; Corporate Events</strong><small>View packages, pricing &amp; optional extras</small></span>
+      <i class="fas fa-chevron-down booking-chevron" aria-hidden="true"></i>
+    </button>
+    <div class="booking-panel" id="bookingPrivatePanel" hidden>
+      <p>Two 60-minute live sets, professional PA and lighting included. Set lengths can be tailored to your event.</p>
+      <div class="booking-packages" role="group" aria-label="Event package">
+        <label class="booking-package"><input type="radio" name="booking-package" value="Private party" data-price="600" checked><span><strong>Private Party</strong><span>From £600</span></span></label>
+        <label class="booking-package"><input type="radio" name="booking-package" value="Wedding" data-price="750"><span><strong>Wedding</strong><span>From £750</span></span></label>
+        <label class="booking-package"><input type="radio" name="booking-package" value="Corporate event" data-price="600"><span><strong>Corporate Event</strong><span>From £600</span></span></label>
+      </div>
+      <fieldset class="booking-extras">
+        <legend>Personalise your event</legend>
+        <label class="booking-extra booking-extra-check"><input type="checkbox" id="bookingDJ"><span>DJ service <small>From £150</small></span></label>
+        <label class="booking-extra"><span>Additional live music <small>£150 per hour</small></span><select id="bookingHours"><option value="0">None</option><option value="1">+1 hour</option><option value="2">+2 hours</option></select></label>
+        <label class="booking-extra"><span>Special song requests <small>£30 per song</small></span><select id="bookingSongs"><option value="0">None</option><option value="1">1 song</option><option value="2">2 songs</option><option value="3">3 songs</option><option value="4">4 songs</option></select></label>
+      </fieldset>
+      <div class="booking-estimate">
+        <span>Estimated package price</span>
+        <output id="bookingEstimate" aria-live="polite">From £600</output>
+        <p>Indicative starting price, subject to availability, location, timings and event requirements. Final quote confirmed personally.</p>
+      </div>
+      <a class="booking-next" href="#bookingCalendarHeading">Check availability</a>
+    </div>
+  </div>
+  <div class="booking-choice">
+    <button type="button" class="booking-choice-button" id="bookingVenueButton" aria-expanded="false" aria-controls="bookingVenuePanel">
+      <i class="fas fa-music booking-choice-icon" aria-hidden="true"></i>
+      <span class="booking-choice-copy"><strong>Pubs, Bars &amp; Restaurants</strong><small>Live music nights &amp; regular venue bookings</small></span>
+      <i class="fas fa-chevron-down booking-chevron" aria-hidden="true"></i>
+    </button>
+    <div class="booking-panel" id="bookingVenuePanel" hidden>
+      <p>With over 1,000 live performances, Jenny &amp; David bring the energy of a full band to venues across London. Flexible sets, an extensive repertoire and professional sound equipment.</p>
+      <p><strong style="color: gold;">Competitive rates for venues and regular bookings.</strong> Contact us for a personalised quote.</p>
+      <a class="booking-next" href="#bookingCalendarHeading">Check availability</a>
+    </div>
+  </div>
+</section>
+<p class="booking-calendar-heading" id="bookingCalendarHeading"><strong>Choose Your Date &amp; Book Now — Limited Availability.</strong></p>
+
 
 <div class="calendar-controls">
 <button onclick="changeMonth(-1)">← Previous</button>
@@ -191,6 +293,7 @@
 
 <form action="https://formspree.io/f/manoqjeg" id="bookingForm" method="POST">
 <h2>Contact Us for Booking</h2>
+<div id="bookingSelectionSummary" hidden><strong>Your selected package</strong><div id="bookingSelectionText"></div></div>
 <input name="name" placeholder="Your Name" required="" type="text"/>
 <input name="email" placeholder="Your Email" required="" type="email"/>
 <input id="eventDateInput" name="event-date" placeholder="Select a Date" readonly="" style="background-color: #333; color: gold;" type="text"/>
@@ -226,6 +329,55 @@
   }
 });
 
+
+
+  // Optional package selection. The existing date picker and Formspree route are unchanged.
+  const bookingPrivateButton = document.getElementById('bookingPrivateButton');
+  const bookingVenueButton = document.getElementById('bookingVenueButton');
+  const bookingPrivatePanel = document.getElementById('bookingPrivatePanel');
+  const bookingVenuePanel = document.getElementById('bookingVenuePanel');
+  const bookingOptions = document.querySelector('.booking-options');
+  const bookingSummary = document.getElementById('bookingSelectionSummary');
+  const bookingSummaryText = document.getElementById('bookingSelectionText');
+  const bookingDJ = document.getElementById('bookingDJ');
+  const bookingHours = document.getElementById('bookingHours');
+  const bookingSongs = document.getElementById('bookingSongs');
+  let bookingType = '';
+  let bookingDetails = '';
+
+  function updateBookingDetails() {
+    const selected = bookingOptions.querySelector('input[name="booking-package"]:checked');
+    const hours = Number(bookingHours.value);
+    const songs = Number(bookingSongs.value);
+    const total = Number(selected.dataset.price) + (bookingDJ.checked ? 150 : 0) + hours * 150 + songs * 30;
+    document.getElementById('bookingEstimate').textContent = 'From £' + total.toLocaleString('en-GB');
+    if (bookingType === 'private') {
+      bookingDetails = selected.value + '\n2 × 60-minute live sets, PA & lighting';
+      if (bookingDJ.checked) bookingDetails += '\nDJ service';
+      if (hours) bookingDetails += '\nAdditional live music: ' + hours + ' hour(s)';
+      if (songs) bookingDetails += '\nSpecial song requests: ' + songs;
+      bookingDetails += '\nEstimated starting price: £' + total.toLocaleString('en-GB') + ' (subject to final quote)';
+    } else if (bookingType === 'venue') {
+      bookingDetails = 'Pub, bar or restaurant — personalised venue quote';
+    } else {
+      bookingDetails = '';
+    }
+    bookingSummary.hidden = !bookingDetails;
+    bookingSummaryText.textContent = bookingDetails;
+  }
+
+  function setBookingType(type) {
+    bookingType = type;
+    bookingPrivateButton.setAttribute('aria-expanded', String(type === 'private'));
+    bookingVenueButton.setAttribute('aria-expanded', String(type === 'venue'));
+    bookingPrivatePanel.hidden = type !== 'private';
+    bookingVenuePanel.hidden = type !== 'venue';
+    updateBookingDetails();
+  }
+  bookingPrivateButton.addEventListener('click', () => setBookingType(bookingType === 'private' ? '' : 'private'));
+  bookingVenueButton.addEventListener('click', () => setBookingType(bookingType === 'venue' ? '' : 'venue'));
+  bookingOptions.addEventListener('change', updateBookingDetails);
+  updateBookingDetails();
 
   // Booking calendar
   let bookedDates = [];
@@ -299,13 +451,22 @@
   document.getElementById('bookingForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const form = this;
+    const data = new FormData(form);
+    if (bookingDetails) data.set('message', bookingDetails + '\n\n' + data.get('message'));
     fetch(form.action, {
       method: 'POST',
-      body: new FormData(form),
+      body: data,
       headers: { 'Accept': 'application/json' }
-    }).then(() => {
+    }).then(response => {
+      if (!response.ok) throw new Error('Booking request failed');
       document.getElementById('confirmationMessage').style.display = 'block';
       form.reset();
+      document.querySelectorAll('.calendar-day.selected').forEach(el => el.classList.remove('selected'));
+      bookingOptions.querySelector('input[name="booking-package"][value="Private party"]').checked = true;
+      bookingDJ.checked = false;
+      bookingHours.value = '0';
+      bookingSongs.value = '0';
+      setBookingType('');
     }).catch(() => {
       alert("There was a problem sending your message. Please try again.");
     });
