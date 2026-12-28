@@ -228,28 +228,6 @@
     },delay));
   }, {passive:false});
 
-  // Local, opt-in diagnostic: nothing is sent or stored, and ordinary
-  // visitors do not see the panel or install its event listeners.
-  if (new URLSearchParams(location.search).get('scrolltest') === '1') {
-    const panel = document.createElement('pre');
-    panel.setAttribute('aria-hidden','true');
-    panel.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);right:6px;width:min(82vw,350px);max-height:46vh;overflow:hidden;z-index:100000;pointer-events:none;margin:0;padding:7px;background:rgba(0,0,0,.88);color:#fff;border:1px solid #ffd700;border-radius:5px;font:10px/1.3 monospace;white-space:pre-wrap;text-align:left;';
-    document.body.append(panel);
-    const lines = [];
-    const record = (label) => {
-      lines.push(Math.round(performance.now())+' '+label+' y='+Math.round(window.scrollY));
-      if (lines.length > 12) lines.shift();
-      panel.textContent = 'SCROLL TEST (local only)\n' + lines.join('\n');
-    };
-    ['touchstart','touchend','touchcancel','pointerdown','pointerup','pointercancel','click'].forEach(type => {
-      document.addEventListener(type, event => {
-        const isArrow = event.target instanceof Element && !!event.target.closest('.back-to-top');
-        record(type+' '+(isArrow?'ARROW':'page')+(event.cancelable?' C':' -'));
-        if (type==='touchstart' && isArrow) setTimeout(()=>record('after 350 ms'),350);
-      },{capture:true,passive:true});
-    });
-    record('ready');
-  }
   const liveVideos=Array.from(document.querySelectorAll('.pub-wrap video'));
   liveVideos.forEach(video=>video.addEventListener('play',()=>liveVideos.forEach(other=>{if(other!==video)other.pause();})));
 </script>
