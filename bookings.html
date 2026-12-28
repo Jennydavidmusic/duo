@@ -299,6 +299,8 @@
 <input name="name" placeholder="Your Name" required="" type="text"/>
 <input name="email" placeholder="Your Email" required="" type="email"/>
 <input id="eventDateInput" name="event-date" placeholder="Select a Date" readonly="" style="background-color: #333; color: gold;" type="text"/>
+<label for="estimatedGuestCount" style="display:block; text-align:left; width:90%; margin:8px auto 0; color:#ddd; font-size:.95rem;">Estimated number of guests (optional)</label>
+<input id="estimatedGuestCount" name="estimated-guest-count" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 100"/>
 <textarea name="message" placeholder="Tell us about your event (occasion, venue and timings)" required="" rows="5"></textarea>
 <input type="submit" value="Send"/>
 <p class="confirmation" id="confirmationMessage">Message sent! Thank you.</p>
