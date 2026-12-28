@@ -5,10 +5,9 @@
 <meta charset="utf-8"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Book Jenny & David | Hire an Acoustic Duo for Your Event in London</title>
+<title>Live Music Duo London | Wedding &amp; Event Prices | Jenny &amp; David</title>
 <link href="style.css" rel="stylesheet"/>
-<meta name="description" content="Discover Jenny &amp; David's bookings information and performances.">
-<meta name="keywords" content="Jenny and David, acoustic duo, bookings, live music, london live events">
+<meta name="description" content="Hire Jenny &amp; David for weddings, private and corporate events in London. Private packages from £600, weddings from £750. Check availability and get a quote.">
 <meta name="author" content="Jenny &amp; David Music">  
 <link rel="canonical" href="https://jennydavidmusic.com/bookings.html" />
 <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -134,6 +133,7 @@
       box-sizing: border-box; text-align: left; color: #f5f5f5;
     }
     .booking-options *, .booking-options *::before, .booking-options *::after { box-sizing: border-box; }
+    .booking-choice-heading { margin: 0; padding: 0; font: inherit; color: inherit; }
     .booking-choice { border: 1px solid #b99b32; border-radius: 9px; background: #191919; margin-bottom: 10px; overflow: hidden; }
     .booking-choice-button {
       width: 100%; display: flex; align-items: center; gap: 12px; padding: 16px;
@@ -189,7 +189,89 @@
       #bookingForm input, #bookingForm textarea { box-sizing: border-box; width: 100%; }
     }
   </style>
-<meta content="Book Jenny &amp; David for weddings, events, and live music in London. Professional acoustic duo with a unique looping setup." name="description"/></head>
+<meta property="og:title" content="Live Music Duo London | Wedding &amp; Event Prices | Jenny &amp; David">
+<meta property="og:description" content="Hire Jenny &amp; David for weddings, private and corporate events in London. Private packages from £600, weddings from £750. Check availability and get a quote.">
+<meta property="og:url" content="https://jennydavidmusic.com/bookings.html">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://jennydavidmusic.com/bookings.html#private-corporate-events",
+      "name": "Live music for private and corporate events in London",
+      "serviceType": "Live music entertainment",
+      "description": "Two 60-minute live sets, professional PA and lighting included, with flexible options.",
+      "url": "https://jennydavidmusic.com/bookings.html",
+      "provider": {
+        "@type": "MusicGroup",
+        "name": "Jenny & David",
+        "url": "https://jennydavidmusic.com/"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Greater London"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jennydavidmusic.com/bookings.html",
+        "description": "Starting price, final quote tailored to location, timings and requirements.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 600,
+          "priceCurrency": "GBP"
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jennydavidmusic.com/bookings.html#weddings",
+      "name": "Wedding live music duo in London",
+      "serviceType": "Live music entertainment",
+      "description": "Two 60-minute live sets, professional PA and lighting included, plus the first dance song learned and performed live.",
+      "url": "https://jennydavidmusic.com/bookings.html",
+      "provider": {
+        "@type": "MusicGroup",
+        "name": "Jenny & David",
+        "url": "https://jennydavidmusic.com/"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Greater London"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jennydavidmusic.com/bookings.html",
+        "description": "Starting price, final quote tailored to location, timings and requirements.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 750,
+          "priceCurrency": "GBP"
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jennydavidmusic.com/bookings.html#venue-bookings",
+      "name": "Live music for pubs, bars and restaurants in London",
+      "serviceType": "Live music entertainment",
+      "description": "Flexible live music sets and personalised quotes for venues and regular bookings.",
+      "url": "https://jennydavidmusic.com/bookings.html",
+      "provider": {
+        "@type": "MusicGroup",
+        "name": "Jenny & David",
+        "url": "https://jennydavidmusic.com/"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Greater London"
+      }
+    }
+  ]
+}
+</script>
+</head>
 <body class="bookings-page">
 <div id="top"></div>
 <nav class="hero-nav">
@@ -229,11 +311,11 @@
 
 <section class="booking-options" aria-label="Choose your booking type">
   <div class="booking-choice">
-    <button type="button" class="booking-choice-button" id="bookingPrivateButton" aria-expanded="false" aria-controls="bookingPrivatePanel">
+    <h2 class="booking-choice-heading"><button type="button" class="booking-choice-button" id="bookingPrivateButton" aria-expanded="false" aria-controls="bookingPrivatePanel">
       <i class="fas fa-glass-cheers booking-choice-icon" aria-hidden="true"></i>
       <span class="booking-choice-copy"><strong>Weddings, Private &amp; Corporate Events</strong><small>View packages, pricing &amp; optional extras</small></span>
       <i class="fas fa-chevron-down booking-chevron" aria-hidden="true"></i>
-    </button>
+    </button></h2>
     <div class="booking-panel" id="bookingPrivatePanel" hidden>
       <p>Two 60-minute live sets, professional PA and lighting included. Set lengths can be tailored to your event.</p>
       <div class="booking-packages" role="group" aria-label="Event package">
@@ -259,11 +341,11 @@
     </div>
   </div>
   <div class="booking-choice">
-    <button type="button" class="booking-choice-button" id="bookingVenueButton" aria-expanded="false" aria-controls="bookingVenuePanel">
+    <h2 class="booking-choice-heading"><button type="button" class="booking-choice-button" id="bookingVenueButton" aria-expanded="false" aria-controls="bookingVenuePanel">
       <i class="fas fa-music booking-choice-icon" aria-hidden="true"></i>
       <span class="booking-choice-copy"><strong>Pubs, Bars &amp; Restaurants</strong><small>Live music nights &amp; regular venue bookings</small></span>
       <i class="fas fa-chevron-down booking-chevron" aria-hidden="true"></i>
-    </button>
+    </button></h2>
     <div class="booking-panel" id="bookingVenuePanel" hidden>
       <p>With over 1,000 live performances, Jenny &amp; David bring the energy of a full band to venues across London. Flexible sets, an extensive repertoire and professional sound equipment.</p>
       <p><strong style="color: gold;">Competitive rates for venues and regular bookings.</strong> Contact us for a personalised quote.</p>
@@ -285,10 +367,8 @@
 <div class="calendar" id="calendar"></div>
 <noscript>
 <div style="text-align: center; margin-top: 2rem; color: gold;">
-<p><strong>Some dates may already be reserved:</strong></p>
-<p>May 18 — Booked</p>
-<p>May 24 — Booked</p>
-<p>Please contact us to check availability.</p>
+<p><strong>Please contact us to check availability.</strong></p>
+<p>Enable JavaScript to see the live booking calendar.</p>
 </div>
 </noscript>
 <div class="legend">
