@@ -2,9 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jennydavidmusic.com/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://jennydavidmusic.com/about.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://jennydavidmusic.com/bookings.html</loc>
@@ -12,17 +14,22 @@
   </url>
   <url>
     <loc>https://jennydavidmusic.com/contact.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://jennydavidmusic.com/gallery.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://jennydavidmusic.com/gigs.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://jennydavidmusic.com/music.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://jennydavidmusic.com/reviews.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>
