@@ -149,7 +149,7 @@
     .booking-chevron { color: gold; transition: transform .2s; }
     .booking-choice-button[aria-expanded="true"] .booking-chevron { transform: rotate(180deg); }
     .booking-panel { padding: 16px; border-top: 1px solid #494333; }
-    .booking-panel[hidden], #bookingSelectionSummary[hidden] { display: none !important; }
+    .booking-panel[hidden], #bookingSelectionSummary[hidden], #bookingWeddingBenefit[hidden] { display: none !important; }
     .booking-panel p { color: #ddd; font-size: .95rem; line-height: 1.5; margin: 0 0 12px; }
     .booking-packages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
     .booking-package { display: flex; gap: 8px; align-items: flex-start; border: 1px solid #555; border-radius: 7px; padding: 12px 9px; cursor: pointer; }
@@ -238,13 +238,14 @@
       <div class="booking-packages" role="group" aria-label="Event package">
         <label class="booking-package"><input type="radio" name="booking-package" value="Private party" data-price="600" checked><span><strong>Private Party</strong><span>From £600</span></span></label>
         <label class="booking-package"><input type="radio" name="booking-package" value="Wedding" data-price="750"><span><strong>Wedding</strong><span>From £750</span></span></label>
-        <label class="booking-package"><input type="radio" name="booking-package" value="Corporate event" data-price="600"><span><strong>Corporate Event</strong><span>From £600</span></span></label>
+        <label class="booking-package"><input type="radio" name="booking-package" value="Corporate event" data-price="650"><span><strong>Corporate Event</strong><span>From £650</span></span></label>
       </div>
+      <p id="bookingWeddingBenefit" hidden style="color: gold;"><i class="fas fa-check" aria-hidden="true"></i> Your first dance song learned and performed live, included with the wedding package.</p>
       <fieldset class="booking-extras">
         <legend>Personalise your event</legend>
         <label class="booking-extra booking-extra-check"><input type="checkbox" id="bookingDJ"><span>DJ service <small>From £150</small></span></label>
         <label class="booking-extra"><span>Additional live music <small>£150 per hour</small></span><select id="bookingHours"><option value="0">None</option><option value="1">+1 hour</option><option value="2">+2 hours</option></select></label>
-        <label class="booking-extra"><span>Special song requests <small>£30 per song</small></span><select id="bookingSongs"><option value="0">None</option><option value="1">1 song</option><option value="2">2 songs</option><option value="3">3 songs</option><option value="4">4 songs</option></select></label>
+        <label class="booking-extra"><span><span id="bookingSongLabel">New song requests</span><small>£30 per song</small></span><select id="bookingSongs"><option value="0">None</option><option value="1">1 song</option><option value="2">2 songs</option><option value="3">3 songs</option><option value="4">4 songs</option></select></label>
       </fieldset>
       <div class="booking-estimate">
         <span>Estimated package price</span>
@@ -349,13 +350,17 @@
     const selected = bookingOptions.querySelector('input[name="booking-package"]:checked');
     const hours = Number(bookingHours.value);
     const songs = Number(bookingSongs.value);
+    const isWedding = selected.value === 'Wedding';
+    document.getElementById('bookingWeddingBenefit').hidden = !isWedding;
+    document.getElementById('bookingSongLabel').textContent = isWedding ? 'Additional new song requests' : 'New song requests';
     const total = Number(selected.dataset.price) + (bookingDJ.checked ? 150 : 0) + hours * 150 + songs * 30;
     document.getElementById('bookingEstimate').textContent = 'From £' + total.toLocaleString('en-GB');
     if (bookingType === 'private') {
       bookingDetails = selected.value + '\n2 × 60-minute live sets, PA & lighting';
+      if (isWedding) bookingDetails += '\nFirst dance song included (learned and performed live)';
       if (bookingDJ.checked) bookingDetails += '\nDJ service';
       if (hours) bookingDetails += '\nAdditional live music: ' + hours + ' hour(s)';
-      if (songs) bookingDetails += '\nSpecial song requests: ' + songs;
+      if (songs) bookingDetails += '\n' + (isWedding ? 'Additional new song requests: ' : 'New song requests: ') + songs;
       bookingDetails += '\nEstimated starting price: £' + total.toLocaleString('en-GB') + ' (subject to final quote)';
     } else if (bookingType === 'venue') {
       bookingDetails = 'Pub, bar or restaurant — personalised venue quote';
