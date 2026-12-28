@@ -151,7 +151,7 @@
     .booking-panel { padding: 16px; border-top: 1px solid #494333; }
     .booking-panel[hidden], #bookingSelectionSummary[hidden], #bookingWeddingBenefit[hidden] { display: none !important; }
     .booking-panel p { color: #ddd; font-size: .95rem; line-height: 1.5; margin: 0 0 12px; }
-    .booking-packages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+    .booking-packages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
     .booking-package { display: flex; gap: 8px; align-items: flex-start; border: 1px solid #555; border-radius: 7px; padding: 12px 9px; cursor: pointer; }
     .booking-package:has(input:checked) { border-color: gold; background: #282410; }
     .booking-options input[type="radio"], .booking-options input[type="checkbox"] { width: 18px; height: 18px; margin: 2px 0 0; flex: 0 0 18px; accent-color: gold; }
@@ -236,9 +236,8 @@
     <div class="booking-panel" id="bookingPrivatePanel" hidden>
       <p>Two 60-minute live sets, professional PA and lighting included. Set lengths can be tailored to your event.</p>
       <div class="booking-packages" role="group" aria-label="Event package">
-        <label class="booking-package"><input type="radio" name="booking-package" value="Private party" data-price="600" checked><span><strong>Private Party</strong><span>From £600</span></span></label>
+        <label class="booking-package"><input type="radio" name="booking-package" value="Private or corporate event" data-price="600" checked><span><strong>Private &amp; Corporate Events</strong><span>From £600</span></span></label>
         <label class="booking-package"><input type="radio" name="booking-package" value="Wedding" data-price="750"><span><strong>Wedding</strong><span>From £750</span></span></label>
-        <label class="booking-package"><input type="radio" name="booking-package" value="Corporate event" data-price="650"><span><strong>Corporate Event</strong><span>From £650</span></span></label>
       </div>
       <p id="bookingWeddingBenefit" hidden style="color: gold;"><i class="fas fa-check" aria-hidden="true"></i> Your first dance song learned and performed live, included with the wedding package.</p>
       <fieldset class="booking-extras">
@@ -298,7 +297,7 @@
 <input name="name" placeholder="Your Name" required="" type="text"/>
 <input name="email" placeholder="Your Email" required="" type="email"/>
 <input id="eventDateInput" name="event-date" placeholder="Select a Date" readonly="" style="background-color: #333; color: gold;" type="text"/>
-<textarea name="message" placeholder="Your Message" required="" rows="5"></textarea>
+<textarea name="message" placeholder="Tell us about your event (occasion, venue and timings)" required="" rows="5"></textarea>
 <input type="submit" value="Send"/>
 <p class="confirmation" id="confirmationMessage">Message sent! Thank you.</p>
 </form>
@@ -467,7 +466,7 @@
       document.getElementById('confirmationMessage').style.display = 'block';
       form.reset();
       document.querySelectorAll('.calendar-day.selected').forEach(el => el.classList.remove('selected'));
-      bookingOptions.querySelector('input[name="booking-package"][value="Private party"]').checked = true;
+      bookingOptions.querySelector('input[name="booking-package"][value="Private or corporate event"]').checked = true;
       bookingDJ.checked = false;
       bookingHours.value = '0';
       bookingSongs.value = '0';
