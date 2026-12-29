@@ -833,8 +833,9 @@ window.addEventListener("scroll", () => {
 </section>
   <footer>
     <div style="margin-bottom:0.75rem;"><a href="live-music-for-pubs-london.html" style="text-decoration:underline;">Live Music for Pubs, Bars &amp; Restaurants in London</a></div>
-    © 2026 Jenny & David • All rights reserved
+    © <span id="copyrightYear">2026</span> Jenny & David • All rights reserved
   </footer>
+<script>document.getElementById("copyrightYear").textContent = new Date().getFullYear();</script>
   <!-- Bouton WhatsApp -->
 <a href="https://wa.me/447563711966" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
   <i class="fab fa-whatsapp"></i>
