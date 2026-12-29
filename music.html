@@ -682,12 +682,82 @@ window.addEventListener("scroll", () => {
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll('.embed-box[data-yt-id]').forEach(box => {
+  const localMedia = Array.from(
+    document.querySelectorAll(".local-short-video, .mosaic-local-video, .audio-container audio")
+  );
+  const audioPlayers = Array.from(document.querySelectorAll(".audio-container audio"));
+
+  const shortVideos = Array.from(
+    document.querySelectorAll(".local-short-video")
+  );
+
+  let activeMedia = null;
+  const youtubePlayers = new Map();
+  let youtubeApiPromise;
+
+  function pauseYouTube(record) {
+    if (!record.ready) {
+      record.pendingPause = true;
+      return;
+    }
+    try {
+      const state = record.player.getPlayerState();
+      if (state === 1 || state === 3 || (record.pendingPause && state === -1)) {
+        record.pendingPause = state === 1 || state === 3;
+        record.player.pauseVideo();
+      } else {
+        record.pendingPause = false;
+      }
+    } catch (error) {
+      // An unavailable external embed must not affect the local players.
+      record.pendingPause = false;
+    }
+  }
+
+  const pauseOtherMedia = (active) => {
+    activeMedia = active;
+    localMedia.forEach((media) => {
+      if (media !== active && !media.paused) media.pause();
+    });
+    youtubePlayers.forEach((record, iframe) => {
+      if (iframe === active) record.pendingPause = false;
+      else if (record.player || !record.ready) pauseYouTube(record);
+    });
+  };
+
+  audioPlayers.forEach(audio => {
+    audio.addEventListener("play", () => pauseOtherMedia(audio));
+  });
+
+  // Keep the privacy-friendly click-to-load embeds. Load the player control
+  // API only when a visitor chooses to open a YouTube video.
+  function loadYouTubeAPI() {
+    if (window.YT && typeof window.YT.Player === "function") return Promise.resolve(window.YT);
+    if (!youtubeApiPromise) {
+      youtubeApiPromise = new Promise((resolve, reject) => {
+        const previousCallback = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          resolve(window.YT);
+          if (typeof previousCallback === "function") previousCallback();
+        };
+        const script = document.createElement("script");
+        script.src = "https://www.youtube.com/iframe_api";
+        script.onerror = () => reject(new Error("YouTube controls unavailable"));
+        document.head.appendChild(script);
+      }).catch(error => {
+        youtubeApiPromise = null;
+        throw error;
+      });
+    }
+    return youtubeApiPromise;
+  }
+
+  document.querySelectorAll('.embed-box[data-yt-id]').forEach((box, index) => {
     box.addEventListener('click', () => {
       const ytId = box.dataset.ytId;
-
       const iframe = document.createElement('iframe');
-      const params = new URLSearchParams({ autoplay: "1", rel: "0" });
+      iframe.id = "musicYouTubePlayer" + (index + 1);
+      const params = new URLSearchParams({ autoplay: "1", rel: "0", enablejsapi: "1" });
       if (window.location.origin && window.location.origin !== "null") {
         params.set("origin", window.location.origin);
       }
@@ -696,31 +766,36 @@ document.addEventListener("DOMContentLoaded", () => {
       iframe.allowFullscreen = true;
       iframe.referrerPolicy = "strict-origin-when-cross-origin";
 
+      const record = { player: null, ready: false, pendingPause: false };
+      youtubePlayers.set(iframe, record);
+      pauseOtherMedia(iframe);
       box.innerHTML = '';
       box.appendChild(iframe);
+
+      loadYouTubeAPI().then(YT => {
+        record.player = new YT.Player(iframe.id, {
+          events: {
+            onReady: event => {
+              record.player = event.target;
+              record.ready = true;
+              if (record.pendingPause || activeMedia !== iframe) pauseYouTube(record);
+            },
+            onStateChange: event => {
+              if (event.data === 1) {
+                if (record.pendingPause && activeMedia !== iframe) {
+                  event.target.pauseVideo();
+                } else {
+                  pauseOtherMedia(iframe);
+                }
+              } else if (event.data === 2 || event.data === 0 || event.data === 5) {
+                record.pendingPause = false;
+              }
+            }
+          }
+        });
+      }).catch(error => console.warn("YouTube playback coordination unavailable.", error));
     }, { once: true });
   });
-});
-</script>
-
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const localVideos = Array.from(
-    document.querySelectorAll(".local-short-video, .mosaic-local-video")
-  );
-
-  const shortVideos = Array.from(
-    document.querySelectorAll(".local-short-video")
-  );
-
-  const pauseOtherVideos = (activeVideo) => {
-    localVideos.forEach((video) => {
-      if (video !== activeVideo && !video.paused) {
-        video.pause();
-      }
-    });
-  };
 
   shortVideos.forEach((video) => {
     const card = video.closest(".local-short-card");
@@ -730,7 +805,7 @@ document.addEventListener("DOMContentLoaded", () => {
       event.preventDefault();
       event.stopPropagation();
 
-      pauseOtherVideos(video);
+      pauseOtherMedia(video);
 
       video.play()
         .then(() => card?.classList.add("playing"))
@@ -740,7 +815,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     video.addEventListener("play", () => {
-      pauseOtherVideos(video);
+      pauseOtherMedia(video);
       card?.classList.add("playing");
     });
 
@@ -763,7 +838,7 @@ document.addEventListener("DOMContentLoaded", () => {
     event.preventDefault();
     event.stopPropagation();
 
-    pauseOtherVideos(mainLocalVideo);
+    pauseOtherMedia(mainLocalVideo);
 
     mainLocalVideo.play()
       .then(() => mainLocalCard?.classList.add("playing"))
@@ -773,7 +848,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   mainLocalVideo?.addEventListener("play", () => {
-    pauseOtherVideos(mainLocalVideo);
+    pauseOtherMedia(mainLocalVideo);
     mainLocalCard?.classList.add("playing");
   });
 
