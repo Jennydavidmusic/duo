@@ -540,7 +540,10 @@
 <script>
   if (new URLSearchParams(window.location.search).get('from') === 'pubs' ||
       document.referrer.split(/[?#]/)[0] === window.location.origin + '/live-music-for-pubs-london.html') {
-    document.getElementById('pubsReturnLink').hidden = false;
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('pubsReturnLink').hidden = false;
+      document.getElementById('pubsReturnLinkBottom').hidden = false;
+    });
   }
 </script>
 
@@ -644,6 +647,9 @@
   <div class="music-booking-actions" aria-label="Booking and contact">
     <a class="music-booking-primary" href="bookings.html">Check availability</a>
     <a class="music-booking-secondary" href="contact.html">Contact us</a>
+  </div>
+  <div id="pubsReturnLinkBottom" hidden style="text-align:center;margin:12px auto 0;padding:0 12px;">
+    <a href="live-music-for-pubs-london.html" style="display:inline-flex;align-items:center;min-height:44px;font-size:1rem;color:gold;text-decoration:underline;">← Back to Pubs &amp; Venues</a>
   </div>
 </div>
 
