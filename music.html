@@ -649,8 +649,40 @@
     <a class="music-booking-secondary" href="contact.html">Contact us</a>
   </div>
   <div id="pubsReturnLinkBottom" hidden style="text-align:center;margin:12px auto 0;padding:0 12px;">
-    <a href="live-music-for-pubs-london.html" style="display:inline-flex;align-items:center;min-height:44px;font-size:1rem;color:gold;text-decoration:underline;">← Back to Pubs &amp; Venues</a>
+    <a href="live-music-for-pubs-london.html" style="display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:320px;min-height:48px;box-sizing:border-box;font-size:1rem;color:gold;text-decoration:underline;touch-action:manipulation;">← Back to Pubs &amp; Venues</a>
   </div>
+  <script>
+    // Keep native link navigation for mouse and keyboard, and recognise a
+    // stationary touch even when Safari suppresses the synthetic click.
+    (function () {
+      const link = document.querySelector('#pubsReturnLinkBottom a');
+      let tap = null;
+      link.addEventListener('touchstart', function (event) {
+        tap = event.touches.length === 1 ? {
+          x: event.touches[0].clientX,
+          y: event.touches[0].clientY,
+          time: Date.now()
+        } : null;
+      }, { passive: true });
+      link.addEventListener('touchmove', function (event) {
+        if (!tap || event.touches.length !== 1 ||
+            Math.hypot(event.touches[0].clientX - tap.x, event.touches[0].clientY - tap.y) > 10) {
+          tap = null;
+        }
+      }, { passive: true });
+      link.addEventListener('touchcancel', function () { tap = null; }, { passive: true });
+      link.addEventListener('touchend', function (event) {
+        const start = tap;
+        tap = null;
+        const touch = event.changedTouches[0];
+        if (!start || !touch || event.touches.length !== 0 ||
+            Date.now() - start.time > 500 ||
+            Math.hypot(touch.clientX - start.x, touch.clientY - start.y) > 10) return;
+        if (event.cancelable) event.preventDefault();
+        window.location.assign(link.href);
+      }, { passive: false });
+    })();
+  </script>
 </div>
 
 <script>
