@@ -105,8 +105,9 @@
 
 <!-- Footer -->
 <footer>
-  © 2025 Jenny &amp; David • All rights reserved
+  © <span id="copyrightYear">2026</span> Jenny &amp; David • All rights reserved
 </footer>
+<script>document.getElementById("copyrightYear").textContent = new Date().getFullYear();</script>
 
 <!-- Menu Hamburger -->
 <div class="hamburger-menu">
