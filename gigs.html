@@ -18,6 +18,16 @@
 
 
 <style>
+  .gig-venue-hint {
+    width: 90%;
+    max-width: 800px;
+    margin: 0.75rem auto 0;
+    text-align: center;
+    color: #ddd;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
   .gig-table {
     max-width: 800px;
     background: rgba(0,0,0,0.6);
@@ -104,6 +114,8 @@
     document.getElementById('pubsReturnLink').hidden = false;
   }
 </script>
+
+<p class="gig-venue-hint">Click on a venue name for more information and table bookings.</p>
 
 <section class="main-content">
   <div id="gig-table" class="gig-table">Loading gigs...</div>
