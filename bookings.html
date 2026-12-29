@@ -133,6 +133,7 @@
       box-sizing: border-box; text-align: left; color: #f5f5f5;
     }
     .booking-options *, .booking-options *::before, .booking-options *::after { box-sizing: border-box; }
+    .booking-options-hint { margin: 0 0 14px; text-align: center; color: #ddd; font-size: 1rem; line-height: 1.5; padding: 0 6px; }
     .booking-choice-heading { margin: 0; padding: 0; font: inherit; color: inherit; }
     .booking-choice { border: 1px solid #b99b32; border-radius: 9px; background: #191919; margin-bottom: 10px; overflow: hidden; }
     .booking-choice-button {
@@ -315,6 +316,7 @@
 </section>
 
 <section class="booking-options" aria-label="Choose your booking type">
+  <p class="booking-options-hint">Select your event type to explore our packages and booking options.</p>
   <div class="booking-choice">
     <h2 class="booking-choice-heading"><button type="button" class="booking-choice-button" id="bookingPrivateButton" aria-expanded="false" aria-controls="bookingPrivatePanel">
       <i class="fas fa-glass-cheers booking-choice-icon" aria-hidden="true"></i>
