@@ -165,6 +165,17 @@
     .booking-extra select { width: 100%; min-width: 0; height: 44px; }
     .booking-extra small { display: block; margin-top: 3px; color: #ccc; }
     .booking-extra select, .booking-guests input { background: #292929; color: white; border: 1px solid #666; border-radius: 5px; min-height: 44px; padding: 8px; font: inherit; max-width: 100%; }
+    .booking-optional-heading { color: gold; font-size: 1rem; font-weight: bold; line-height: 1.4; text-align: left; margin: 18px 0 3px; padding: 0; }
+    .booking-extras .booking-extra select {
+      -webkit-appearance: none; appearance: none; color-scheme: dark;
+      border-color: #b99b32; padding: 8px 24px 8px 8px; cursor: pointer;
+      background-image: linear-gradient(45deg, transparent 50%, #d4af37 50%), linear-gradient(135deg, #d4af37 50%, transparent 50%);
+      background-position: calc(100% - 15px) center, calc(100% - 10px) center;
+      background-size: 5px 5px; background-repeat: no-repeat;
+    }
+    @media (forced-colors: active) {
+      .booking-extras .booking-extra select { appearance: auto; background-image: none; padding-right: 8px; }
+    }
     .booking-extra-check { justify-content: flex-start; }
     .booking-first-dance { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; min-height: 44px; color: gold; cursor: pointer; }
     .booking-first-dance > span { flex: 1; min-width: 0; }
@@ -335,6 +346,7 @@
         <legend>Personalise your event</legend>
         <p style="margin: 8px 0;"><i class="fas fa-check" aria-hidden="true" style="color: gold;"></i> Between-set playlist — included.</p>
         <p style="margin: 8px 0;"><i class="fas fa-check" aria-hidden="true" style="color: gold;"></i> Complimentary microphone for speeches and toasts, available on request.</p>
+        <h3 class="booking-optional-heading">Optional extras</h3>
         <label class="booking-extra"><span>Additional live music <small>£150 per hour</small></span><select id="bookingHours"><option value="0">None</option><option value="1">+1 hour</option><option value="2">+2 hours</option></select></label>
         <label class="booking-extra"><span><span id="bookingSongLabel">New song requests</span><small id="bookingSongLimit">£25 per song · Max. 4 songs</small></span><select id="bookingSongs"><option value="0">None</option><option value="1">1 song</option><option value="2">2 songs</option><option value="3">3 songs</option><option value="4">4 songs</option></select></label>
         <p style="margin: 0 0 6px;">We’re happy to learn songs outside our repertoire with enough notice.</p>
