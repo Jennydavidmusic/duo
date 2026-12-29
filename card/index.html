@@ -94,6 +94,25 @@
       display:flex;
     }
 
+    .intro-proof {
+      margin: 14px 0 0;
+      color: var(--gold-light);
+      font-size: .88rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .intro-actions {
+      width: min(100%, 560px);
+      margin: 22px auto 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .intro-actions .button { min-height: 50px; font-size: .95rem; padding: 12px 14px; }
+    .intro-actions a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+    @media (max-width: 520px) {
+      .intro-actions { grid-template-columns: 1fr; max-width: 340px; }
+    }
 </style>
 </head>
 
@@ -106,6 +125,11 @@
       <p class="eyebrow">London live music duo</p>
       <h1>Two musicians.<br><span>The energy of a full band.</span></h1>
       <p class="intro-copy">Real voices, live looping and one guitar — everything created live on stage.</p>
+      <p class="intro-proof">Over 1,000 live performances across London</p>
+      <div class="intro-actions">
+        <a class="button primary interactive-button book-button" href="https://jennydavidmusic.com/bookings.html#bookingCalendarHeading">Check availability</a>
+        <a class="button secondary interactive-button book-button" href="https://jennydavidmusic.com/bookings.html#bookingPrivateButton">View packages &amp; pricing</a>
+      </div>
     </section>
 
     <section class="main-video" aria-label="Jenny and David live showreel">
@@ -125,13 +149,12 @@
     </section>
 
     <section class="promise">
-      <p class="promise-main">Sounds Like a Full Band.</p>
-      <p class="promise-sub">100% live · No backing tracks</p>
+      <p class="promise-main">100% live</p>
+      <p class="promise-sub">No backing tracks</p>
     </section>
 
     <section class="youtube-section" aria-labelledby="live-title">
       <div class="section-heading">
-        <p class="eyebrow">More live</p>
         <h2 id="live-title">More live moments</h2>
       </div>
 
@@ -186,7 +209,7 @@
 
         <div class="buttons">
           <a class="button primary interactive-button call-button" href="tel:+447563711966">Call 07563 711966</a>
-          <a class="button secondary interactive-button book-button" href="https://jennydavidmusic.com/bookings.html">Book Us</a>
+          <a class="button secondary interactive-button book-button" href="https://jennydavidmusic.com/bookings.html#bookingCalendarHeading">Check availability</a>
         </div>
       </div>
     </section>
