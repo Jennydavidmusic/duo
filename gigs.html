@@ -95,6 +95,16 @@
   Jenny & David Live Music – Upcoming Gigs in London & Table Bookings
 </h1>
 
+<div id="pubsReturnLink" hidden style="text-align:center;margin:0 auto 12px;padding:0 12px;">
+  <a href="live-music-for-pubs-london.html" style="display:inline-flex;align-items:center;min-height:44px;font-size:1rem;color:gold;text-decoration:underline;">← Back to Pubs &amp; Venues</a>
+</div>
+<script>
+  if (new URLSearchParams(window.location.search).get('from') === 'pubs' ||
+      document.referrer.split(/[?#]/)[0] === window.location.origin + '/live-music-for-pubs-london.html') {
+    document.getElementById('pubsReturnLink').hidden = false;
+  }
+</script>
+
 <section class="main-content">
   <div id="gig-table" class="gig-table">Loading gigs...</div>
   <noscript>
